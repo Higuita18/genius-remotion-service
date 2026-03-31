@@ -1,0 +1,35 @@
+{
+  "id": "remotion-node-genius-001",
+  "name": "Procesar Video Remotion",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "position": [2128, 128],
+  "parameters": {
+    "method": "POST",
+    "url": "https://genius-remotion-service-production.up.railway.app/render",
+    "sendBody": true,
+    "contentType": "multipart-form-data",
+    "bodyParameters": {
+      "parameters": [
+        {
+          "parameterType": "formBinaryData",
+          "name": "video",
+          "inputDataFieldName": "data"
+        },
+        {
+          "name": "config",
+          "value": "={{ JSON.stringify({ videoUrl: $json.video_url || '', width: 1080, height: 1920, fps: 30, subtitles: { enabled: $json.subtitle_enabled !== undefined ? $json.subtitle_enabled : true, captions: [] }, intro: { enabled: $json.intro_enabled || false, durationSeconds: $json.intro_duration || 3, brandName: $json.brand_name || 'GENIUS', tagline: $json.tagline || '', backgroundColor: '#0a0a0a', accentColor: $json.accent_color || '#9b59b6' }, outro: { enabled: $json.outro_enabled || false, durationSeconds: $json.outro_duration || 3, cta: $json.outro_cta || 'Síguenos', handle: $json.handle || '', backgroundColor: '#0a0a0a', accentColor: $json.accent_color || '#9b59b6' }, branding: { enabled: $json.branding_enabled || false, logoUrl: $json.logo_url || '', position: 'top-right', opacity: 0.85, sizePx: 80 }, broll: { enabled: false, clips: [] } }) }}"
+        }
+      ]
+    },
+    "options": {
+      "response": {
+        "response": {
+          "responseFormat": "file",
+          "outputPropertyName": "data"
+        }
+      },
+      "timeout": 300000
+    }
+  }
+}
